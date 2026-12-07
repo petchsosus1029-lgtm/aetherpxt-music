@@ -1,0 +1,108 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Liquid Glass Player",
+  "version": "0.1.0",
+  "identifier": "com.liquidglass.player",
+  "build": {
+    "beforeDevCommand": "npm run dev --prefix ../../src/frontend",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build --prefix ../../src/frontend",
+    "frontendDist": "../../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Liquid Glass Player",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 600,
+        "decorations": false,
+        "transparent": true,
+        "resizable": true,
+        "maximizable": true,
+        "minimizable": true,
+        "closable": true,
+        "visible": true,
+        "center": true,
+        "shadow": true,
+        "focus": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss: http://localhost:*; media-src 'self' blob: data: https:;"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "",
+      "webviewInstallMode": {
+        "type": "embedBootstrapper"
+      },
+      "allowDowngrades": true
+    },
+    "macOS": {
+      "entitlements": null,
+      "exceptionDomain": "",
+      "frameworks": [],
+      "providerShortName": null,
+      "signingIdentity": null,
+      "category": "public.app-category.music"
+    },
+    "linux": {
+      "deb": {
+        "depends": ["libwebkit2gtk-4.1-0", "libayatana-appindicator3-1", "librsvg2-common"]
+      },
+      "appimage": {
+        "bundleMediaFramework": true
+      }
+    },
+    "android": {
+      "permissions": [
+        "INTERNET",
+        "ACCESS_NETWORK_STATE",
+        "ACCESS_WIFI_STATE",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "WAKE_LOCK",
+        "MEDIA_CONTENT_CONTROL"
+      ],
+      "targetSdkVersion": 34,
+      "minSdkVersion": 24
+    },
+    "iOS": {
+      "minimumSystemVersion": "17.0",
+      "requiresFullScreen": true,
+      "supportedOrientations": ["portrait", "portraitUpsideDown", "landscapeLeft", "landscapeRight"]
+    }
+  },
+  "plugins": {
+    "store": {
+      "filename": "settings.dat"
+    },
+    "log": {
+      "level": "info",
+      "targets": ["stdout", "logfile", "webview"]
+    },
+    "globalShortcut": {},
+    "trayIcon": {},
+    "notification": {},
+    "deepLink": {
+      "schemes": ["liquidglass"]
+    }
+  }
+}

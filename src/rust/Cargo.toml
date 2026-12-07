@@ -1,0 +1,150 @@
+[package]
+name = "liquid-glass-player"
+version = "0.1.0"
+edition = "2021"
+description = "Cross-platform music player with Liquid Glass aesthetics"
+authors = ["Claude Fable 5 <noreply@anthropic.com>"]
+license = "MIT"
+repository = "https://github.com/your-org/liquid-glass-player"
+categories = ["multimedia", "audio", "gui"]
+keywords = ["music", "player", "tauri", "liquid-glass", "spotify", "lastfm"]
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+opt-level = "z"
+strip = true
+
+[profile.release-with-debug]
+inherits = "release"
+debug = true
+
+[workspace]
+members = []
+
+[dependencies]
+# Tauri v2
+tauri = { version = "2.0.0", features = [
+  "macros",
+  "global-shortcut",
+  "tray-icon",
+  "clipboard-manager",
+  "dialog",
+  "fs",
+  "notification",
+  "shell",
+  "store",
+  "updater",
+  "isolation",
+  "webview-window",
+] }
+tauri-plugin-store = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-tray-icon = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-process = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-log = "2"
+tauri-plugin-positioner = "2"
+tauri-plugin-deep-link = "2"
+
+# Audio
+rodio = { version = "0.19", features = ["cpal"] }
+cpal = { version = "0.15", features = ["jack", "alsa", "pulse", "wasapi", "coreaudio"] }
+symphonia = { version = "0.5", features = [
+  "vorbis", "mp3", "flac", "aac", "opus", "wav", "ogg",
+  "gapless", "metadata", "seek"
+] }
+lofty = { version = "0.5", features = ["id3v2", "mp4", "ape", "vorbis"] }
+rubato = "0.13"  # resampling for gapless
+
+# Database & Storage
+sled = "0.34"
+notify-debouncer-mini = { version = "0.4", features = ["tokio"] }
+
+# Crypto & Security
+ring = "0.17"
+zeroize = "1.8"
+aes-gcm = "0.10"
+chacha20poly1305 = "0.10"
+rand = { version = "0.8", features = ["std"] }
+base64 = "0.21"
+url = "2.5"
+
+# Serialization
+serde = { version = "1.0", features = ["derive", "rc"] }
+serde_json = "1.0"
+serde_with = "3.8"
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Async
+tokio = { version = "1.38", features = [
+  "full", "macros", "rt-multi-thread", "time", "sync", "fs", "process", "signal"
+] }
+tokio-stream = "0.1"
+tokio-util = { version = "0.7", features = ["full"] }
+futures = "0.3"
+async-trait = "0.1"
+
+# Utilities
+tracing = { version = "0.1", features = ["std"] }
+tracing-subscriber = { version = "0.3", features = ["fmt", "json", "env-filter"] }
+tracing-appender = "0.6"
+chrono = { version = "0.4", features = ["serde", "clock"] }
+uuid = { version = "1.8", features = ["v4", "serde", "fast-rng"] }
+walkdir = "2.5"
+ignore = "0.4"
+dirs = "5.0"
+which = "5.0"
+semver = "1.0"
+toml = "0.8"
+config = "0.14"
+
+# HTTP Client
+reqwest = { version = "0.12", features = [
+  "json", "rustls-tls", "cookies", "gzip", "brotli", "multipart", "stream"
+] }
+http = "1.0"
+mime = "0.3"
+
+# Platform
+#[cfg(target_os = "windows")]
+windows = { version = "0.58", features = [
+  "Win32_Foundation", "Win32_UI_Shell", "Win32_System_Threading",
+  "Win32_Media", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi"
+] }
+#[cfg(target_os = "macos")]
+core-foundation = "0.9"
+#[cfg(target_os = "macos")]
+core-graphics = "0.23"
+#[cfg(target_os = "linux")]
+dbus = "0.10"
+#[cfg(target_os = "linux")]
+wayland-client = "0.38"
+
+# Media session integration
+media-session = "0.2"
+
+# Image processing
+image = { version = "0.25", features = ["png", "jpeg", "webp", "gif", "bmp", "ico"] }
+fast-image-resize = "0.13"
+
+# Compression
+flate2 = "1.0"
+zstd = "0.13"
+
+[dev-dependencies]
+tokio-test = "0.4"
+mockall = "0.13"
+proptest = "1.4"
+assert-json-diff = "2.0"
+
+[build-dependencies]
+tauri-build = { version = "2.0", features = [] }

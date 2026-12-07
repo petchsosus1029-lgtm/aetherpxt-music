@@ -1,0 +1,70 @@
+# Dependencies
+node_modules/
+src/frontend/node_modules/
+src/rust/target/
+
+# Build outputs
+dist/
+src/frontend/dist/
+src/rust/target/
+
+# Tauri
+src/rust/target/
+**/tauri.conf.json.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Cache
+.esbuild/
+.cache/
+*.tsbuildinfo
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# Tauri specific
+src/rust/*.d
+src/rust/*.o
+src/rust/*.rlib
+src/rust/*.so
+src/rust/*.dylib
+src/rust/*.dll
+src/rust/*.pdb
+src/rust/*.ilk
+
+# Build artifacts
+*.apk
+*.exe
+*.msi
+*.dmg
+*.app
+*.AppImage
+*.deb
+*.rpm
+*.snap
+*.flatpak
