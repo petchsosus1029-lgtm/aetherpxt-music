@@ -65,6 +65,18 @@ aetherpxt-music/
 - **Linux**: `webkit2gtk`, `libayatana-appindicator`, `librsvg`
 - **macOS**: Xcode Command Line Tools
 
+### Android Prerequisites (D: drive only — no C: writes)
+
+- **JDK 17** → `D:\tools\jdk17.0.21_1`
+- **Android SDK** → `D:\tools\android-sdk` (auto-installed by Gradle)
+- **NDK 26.1.10909125** → `D:\tools\android-sdk\ndk\26.1.10909125`
+- **Gradle** → `D:\tools\gradle` (user home cache)
+- **Rust toolchains** → `D:\rustup` (rustup), `D:\cargo` (cargo)
+- **GNU toolchain** (for host linking): `rustup toolchain install stable-x86_64-pc-windows-gnu`
+- **Android targets**: `rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android`
+
+> **Hard constraint**: All toolchains, SDKs, NDK, JDK, caches, and programs MUST live on D: drive. No C: writes allowed.
+
 ### Installation
 
 ```bash
@@ -101,6 +113,38 @@ cd src/rust
 cargo tauri build
 # Output: src/rust/target/release/bundle/
 ```
+
+### Build for Android (Debug APK)
+
+Run the provided D:-only build script — it sets every env var so nothing leaks to C::
+
+```bash
+# From project root
+D:\tools\tauri_android_build.bat
+
+# Or manually (what the .bat does):
+set "JAVA_HOME=D:\tools\jdk17.0.21_1"
+set "ANDROID_HOME=D:\tools\android-sdk"
+set "ANDROID_NDK_HOME=D:\tools\android-sdk\ndk\26.1.10909125"
+set "NDK_HOME=%ANDROID_NDK_HOME%"
+set "GRADLE_USER_HOME=D:\tools\gradle"
+set "NPM_CONFIG_CACHE=D:\tools\npm-cache"
+set "RUSTUP_HOME=D:\rustup"
+set "CARGO_HOME=D:\cargo"
+set "RUSTUP_TOOLCHAIN=stable-x86_64-pc-windows-gnu"
+set "PATH=%JAVA_HOME%\bin;%PATH%"
+cd /d D:\projects\aetherpxt-music\src\rust
+cargo tauri android build --debug
+```
+
+**Output**: `src/rust/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk` (~865 MB, ARM64 + ARMv7 only — x86 ABIs excluded via `abiFilters`)
+
+#### Key Android Build Config
+
+- **`src/rust/.cargo/config.toml`** — NDK clang linkers for all 4 Android targets (cross-compile link)
+- **`src/rust/gen/android/app/build.gradle.kts`** — `abiFilters = ["arm64-v8a", "armeabi-v7a"]` inside `defaultConfig` (AGP 9.x requirement)
+- **`src/rust/gen/android/gradle.properties`** — `-Djava.net.preferIPv4Stack=true` fixes Gradle IPv6/network failures
+- **`src/rust/Cargo.toml`** — `[lib]` with `required-features = ["target_os_android"]` + `[[bin]]` with `required-features = ["target_os_desktop"]` splits lib vs binary per target
 
 ## 🔐 Configuration
 
