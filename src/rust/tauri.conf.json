@@ -6,7 +6,7 @@
   "build": {
     "beforeDevCommand": "npm run dev --prefix ../../src/frontend",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "npm run build --prefix ../../src/frontend",
+    "beforeBuildCommand": "npm run build --prefix D:/projects/aetherpxt-music/src/frontend",
     "frontendDist": "../../dist"
   },
   "app": {
@@ -58,8 +58,7 @@
       "exceptionDomain": "",
       "frameworks": [],
       "providerShortName": null,
-      "signingIdentity": null,
-      "category": "public.app-category.music"
+      "signingIdentity": null
     },
     "linux": {
       "deb": {
@@ -70,33 +69,15 @@
       }
     },
     "android": {
-      "permissions": [
-        "INTERNET",
-        "ACCESS_NETWORK_STATE",
-        "ACCESS_WIFI_STATE",
-        "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE",
-        "FOREGROUND_SERVICE",
-        "FOREGROUND_SERVICE_MEDIA_PLAYBACK",
-        "WAKE_LOCK",
-        "MEDIA_CONTENT_CONTROL"
-      ],
-      "targetSdkVersion": 34,
       "minSdkVersion": 24
     },
     "iOS": {
-      "minimumSystemVersion": "17.0",
-      "requiresFullScreen": true,
-      "supportedOrientations": ["portrait", "portraitUpsideDown", "landscapeLeft", "landscapeRight"]
+      "minimumSystemVersion": "17.0"
     }
   },
   "plugins": {
     "store": {
       "filename": "settings.dat"
-    },
-    "log": {
-      "level": "info",
-      "targets": ["stdout", "logfile", "webview"]
     },
     "globalShortcut": {},
     "trayIcon": {},
