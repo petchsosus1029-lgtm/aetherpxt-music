@@ -22,23 +22,23 @@ cargo tauri dev          # Terminal 1
 cd ../frontend && npm run dev   # Terminal 2
 ```
 
-## Android Build (D: drive only)
+## Android Build
 
-All toolchains **must** live on `D:\` — no C: writes.
+All toolchains **must** live on a dedicated drive (configured via the build script) — no system drive writes.
 
 ```bash
 # One-click (sets every env var)
-D:\tools\tauri_android_build.bat
+tools\tauri_android_build.bat
 
 # Output: src/rust/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk
 ```
 
-**Required on D:\**:
-- JDK 17 → `D:\tools\jdk17.0.21_1`
-- Android SDK → `D:\tools\android-sdk` (Gradle auto-installs)
-- NDK 26.1.10909125 → `D:\tools\android-sdk\ndk\26.1.10909125`
-- Gradle cache → `D:\tools\gradle`
-- Rust → `D:\rustup`, `D:\cargo` (GNU toolchain: `stable-x86_64-pc-windows-gnu`)
+**Required paths** (set in `tools/tauri_android_build.bat`):
+- JDK 17
+- Android SDK (Gradle auto-installs)
+- NDK 26.1.10909125
+- Gradle cache
+- Rust (GNU toolchain: `stable-x86_64-pc-windows-gnu`)
 - Android targets: `rustup target add aarch64-linux-android armv7-linux-androideabi`
 
 ## Config
