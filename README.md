@@ -4,7 +4,7 @@ Cross-platform music player — **Tauri v2 + Svelte 5**, Liquid Glass (iOS 26) a
 
 ## Status
 
-**Android debug APK**: [v0.1.0-android-debug](https://github.com/petchsosus1029-lgtm/aetherpxt-music/releases/tag/v0.1.0-android-debug) — `app-universal-debug.apk` (865 MB, ARM64 + ARMv7)
+**Android debug APK**: [v0.1.1-android-debug](https://github.com/petchsosus1029-lgtm/aetherpxt-music/releases/tag/v0.1.1-android-debug) — `app-universal-debug.apk` (~906 MB, ARM64 + ARMv7 + x86 + x86_64, includes the launch-crash fix)
 
 ## Quick Start
 
